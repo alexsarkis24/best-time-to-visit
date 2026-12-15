@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% from "macros.html" import preference_fields %}
+{% block title %}Compare cities{% endblock %}
+{% block content %}
+<div class="intro">
+    <h1>When should you go?</h1>
+    <p class="lead">Choose one city to see its best months, or up to {{ max_places }} to see which suits your trip.
+        Every answer comes from ten years of real daily weather.</p>
+</div>
+
+<form class="panel" action="{{ url_for('pages.compare') }}" method="get" id="compare-form" data-max="{{ max_places }}">
+    <label class="form-label" for="city">Cities</label>
+    <div class="picker" id="picker">
+        <div id="chosen" class="chosen" aria-live="polite"></div>
+        <input class="form-control form-control-lg" id="city" name="q" type="text" autocomplete="off"
+               placeholder="Lisbon, Tokyo" aria-describedby="city-help">
+        <ul class="suggestions" id="suggestions" hidden></ul>
+    </div>
+    <p class="form-text" id="city-help">Type a city and pick it from the list. You can also type several, separated by commas.</p>
+    <div class="row g-3 mb-4">{{ preference_fields(prefs, prefs.month, any_month=true) }}</div>
+    <button class="btn btn-primary btn-lg" type="submit">Find the best time</button>
+</form>
+
+<p class="mt-4">Not sure where to go?
+    <a href="{{ url_for('pages.explore') }}">See the best destinations for any month</a>.</p>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='picker.js') }}"></script>{% endblock %}

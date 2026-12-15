@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% from "macros.html" import preference_fields, score_badge %}
+{% block title %}Where to go in {{ month|month_name }}{% endblock %}
+{% block content %}
+<div class="intro">
+    <h1>Where to go in {{ month|month_name }}</h1>
+    <p class="lead">{{ ranking|length }} popular destinations, ranked for {{ TRIP_TYPES[prefs.trip].label|lower }}.</p>
+</div>
+<form class="panel mb-4" action="{{ url_for('pages.explore') }}" method="get">
+    <div class="row g-3 align-items-end">
+        {{ preference_fields(prefs, month) }}
+        <div class="col-auto"><button class="btn btn-primary" type="submit">Rank</button></div>
+    </div>
+</form>
+<div class="table-responsive">
+    <table class="table align-middle ranking">
+        <thead><tr><th scope="col">Rank</th><th scope="col">Destination</th><th scope="col">Score</th><th scope="col">Great days</th>
+            <th scope="col">High</th><th scope="col">Rainy days</th><th scope="col">What to expect</th></tr></thead>
+        <tbody>
+        {% for place, summary in ranking %}
+            <tr><td>{{ loop.index }}</td>
+                <th scope="row"><a href="{{ url_for('pages.compare', place=place.id, **prefs.to_params(month=month)) }}">{{ place.name }}</a>
+                    <span class="d-block small fw-normal text-secondary">{{ place.country }}</span></th>
+                <td>{{ score_badge(summary.score) }}</td>
+                <td>{{ summary.great_day_pct|round|int }}%</td>
+                <td>{{ summary.high_f|temperature(prefs.units) }}</td>
+                <td>{{ summary.rainy_days|round|int }}</td>
+                <td class="text-secondary">{{ describe_month(summary, prefs.trip)|capitalize }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

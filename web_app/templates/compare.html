@@ -1,0 +1,100 @@
+{% extends "layout.html" %}
+{% from "macros.html" import legend, preference_fields, score_badge %}
+{% block title %}{{ reports|map(attribute="name")|join_words }}{% endblock %}
+{% block content %}
+{% set top = reports[0] %}
+<div class="intro">
+    {% if prefs.month and reports|length > 1 %}
+    <h1>In {{ prefs.month|month_name }}, go to {{ top.name }}</h1>
+    {% elif prefs.month %}
+    <h1>{{ top.name }} in {{ prefs.month|month_name }}: {{ top.months[prefs.month].score|round|int }} out of 100</h1>
+    {% elif reports|length == 1 %}
+    <h1>Visit {{ top.name }} in {{ top.best[0]|month_name }}</h1>
+    {% else %}
+    <h1>The best months for {{ reports|map(attribute="name")|join_words }}</h1>
+    {% endif %}
+    <p class="lead">Scored for {{ TRIP_TYPES[prefs.trip].label|lower }}, with ideal daytime highs of
+        {{ TRIP_TYPES[prefs.trip].ideal_low_f|temperature(prefs.units) }} to
+        {{ TRIP_TYPES[prefs.trip].ideal_high_f|temperature(prefs.units) }}.</p>
+</div>
+
+<div class="row g-3 mb-5">
+{% for report in reports %}
+    <div class="col-md-6 col-xl-4">
+        <section class="panel h-100">
+            <h2 class="h4 mb-0">{{ report.name }}</h2>
+            <p class="text-secondary small">{{ report.place.label }}</p>
+            {% if prefs.month %}
+            {% set month = report.months[prefs.month] %}
+            <p>{{ score_badge(month.score) }} <strong>{{ prefs.month|month_name }}</strong>:
+                {{ describe_month(month, prefs.trip) }}.
+                Highs of {{ month.high_f|temperature(prefs.units) }}, {{ month.rainy_days|days }} of rain.</p>
+            {% endif %}
+            <dl class="mb-0">
+                <dt>Best months</dt>
+                <dd>{{ report.best|map("month_name")|join_words }}<br>
+                    <span class="text-secondary small">{{ report.best[0]|month_name }}:
+                        {{ describe_month(report.months[report.best[0]], prefs.trip) }}</span></dd>
+                <dt>Months to avoid</dt>
+                <dd class="mb-0">{{ report.worst|map("month_name")|join_words }}<br>
+                    <span class="text-secondary small">{{ report.worst[0]|month_name }}:
+                        {{ describe_month(report.months[report.worst[0]], prefs.trip) }}</span></dd>
+            </dl>
+        </section>
+    </div>
+{% endfor %}
+</div>
+
+<h2 class="h4">Comfort score through the year</h2>
+{{ legend() }}
+<div class="table-responsive mb-5">
+    <table class="heatmap">
+        <thead><tr><th scope="col">City</th>
+            {% for name in MONTHS %}<th scope="col" class="{{ 'picked' if loop.index == prefs.month }}"><abbr title="{{ name }}">{{ name[:3] }}</abbr></th>{% endfor %}
+        </tr></thead>
+        <tbody>
+        {% for report in reports %}
+            <tr><th scope="row">{{ report.name }}</th>
+            {% for number, month in report.months.items() %}
+                <td class="heat-{{ month.score|heat_level }}" tabindex="0" data-bs-toggle="tooltip"
+                    data-bs-title="{{ report.name }} in {{ number|month_name }}: {{ describe_month(month, prefs.trip) }}. High {{ month.high_f|temperature(prefs.units) }}, {{ month.rainy_days|days }} of rain.">{{ month.score|round|int }}</td>
+            {% endfor %}</tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h2 class="h4">Month by month</h2>
+{% for report in reports %}
+<details class="detail" {{ 'open' if reports|length == 1 }}>
+    <summary>{{ report.place.label }}</summary>
+    <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+            <thead><tr><th scope="col">Month</th><th scope="col">Score</th><th scope="col">Great days</th><th scope="col">High</th>
+                <th scope="col">Low</th><th scope="col">Rainy days</th><th scope="col">Sun per day</th></tr></thead>
+            <tbody>
+            {% for number, month in report.months.items() %}
+                <tr><th scope="row">{{ number|month_name }}</th><td>{{ score_badge(month.score) }}</td>
+                    <td>{{ month.great_day_pct|round|int }}%</td>
+                    <td>{{ month.high_f|temperature(prefs.units) }}</td><td>{{ month.low_f|temperature(prefs.units) }}</td>
+                    <td>{{ month.rainy_days|round|int }}</td><td>{{ month.sun_hours|round|int }} h</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</details>
+{% endfor %}
+
+<h2 class="h4 mt-5">Change your trip</h2>
+<form class="panel" action="{{ url_for('pages.compare') }}" method="get">
+    {% for report in reports %}<input type="hidden" name="place" value="{{ report.place.id }}">{% endfor %}
+    <div class="row g-3 mb-3">{{ preference_fields(prefs, prefs.month, any_month=true) }}</div>
+    <button class="btn btn-primary" type="submit">Update</button>
+    <a class="btn btn-link" href="{{ url_for('pages.home', **prefs.to_params()) }}">Choose other cities</a>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(cell => new bootstrap.Tooltip(cell));
+</script>
+{% endblock %}
