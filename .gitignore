@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.DS_Store
+venv/
+.venv/
+
+# secrets: never commit these
+.env

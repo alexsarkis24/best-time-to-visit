@@ -1,0 +1,14 @@
+# data processing
+numpy
+pandas
+requests
+
+# web app
+flask
+python-dotenv
+
+# production server
+gunicorn
+
+# testing
+pytest
