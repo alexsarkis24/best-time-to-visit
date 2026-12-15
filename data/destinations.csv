@@ -1,0 +1,51 @@
+id,name,region,country,latitude,longitude
+2267057,Lisbon,Lisbon District,Portugal,38.72509,-9.1498
+3128760,Barcelona,Catalonia,Spain,41.38879,2.15899
+2988507,Paris,Île-de-France Region,France,48.85341,2.3488
+2990440,Nice,Provence-Alpes-Côte d'Azur,France,43.70313,7.26608
+2643743,London,England,United Kingdom,51.50853,-0.12574
+2650225,Edinburgh,Scotland,United Kingdom,55.95206,-3.19648
+2964574,Dublin,Leinster,Ireland,53.33306,-6.24889
+2950159,Berlin,State of Berlin,Germany,52.52437,13.41053
+3067696,Prague,Prague,Czechia,50.08804,14.42076
+2761369,Vienna,State of Vienna,Austria,48.20849,16.37208
+3169070,Rome,Lazio,Italy,41.89193,12.51133
+3164603,Venice,Veneto,Italy,45.43713,12.33265
+264371,Athens,Attica,Greece,37.98376,23.72784
+3201047,Dubrovnik,Dubrovnik-Neretva County,Croatia,42.64125,18.10909
+2673730,Stockholm,Stockholm County,Sweden,59.32938,18.06871
+3413829,Reykjavik,Capital Region,Iceland,64.13548,-21.89541
+5128581,New York,New York,United States,40.71427,-74.00597
+4140963,Washington D.C.,District of Columbia,United States,38.89511,-77.03637
+4164138,Miami,Florida,United States,25.77427,-80.19366
+4335045,New Orleans,Louisiana,United States,29.95465,-90.07507
+4887398,Chicago,Illinois,United States,41.85003,-87.65005
+5419384,Denver,Colorado,United States,39.73915,-104.9847
+5391959,San Francisco,California,United States,37.77493,-122.41942
+5391811,San Diego,California,United States,32.71571,-117.16472
+5856195,Honolulu,Hawaii,United States,21.30694,-157.85834
+6173331,Vancouver,British Columbia,Canada,49.24966,-123.11934
+6077243,Montreal,Quebec,Canada,45.50884,-73.58781
+3530597,Mexico City,Mexico City,Mexico,19.42847,-99.12766
+3531673,Cancún,Quintana Roo,Mexico,21.17429,-86.84656
+3687238,Cartagena,Departamento de Bolívar,Colombia,10.39817,-75.49328
+3941584,Cusco,Cuzco Department,Peru,-13.53188,-71.96701
+3451190,Rio de Janeiro,Rio de Janeiro,Brazil,-22.90642,-43.18223
+3435910,Buenos Aires,Buenos Aires F.D.,Argentina,-34.61315,-58.37723
+2542997,Marrakesh,Marrakesh-Safi,Morocco,31.63416,-7.99994
+360630,Cairo,Cairo Governorate,Egypt,30.06263,31.24967
+184745,Nairobi,Nairobi County,Kenya,-1.28333,36.81667
+3369157,Cape Town,Western Cape,South Africa,-33.92584,18.42322
+292223,Dubai,Dubai,United Arab Emirates,25.07725,55.30927
+1275339,Mumbai,Maharashtra,India,19.07283,72.88261
+1609350,Bangkok,Bangkok,Thailand,13.75398,100.50144
+1880252,Singapore,,Singapore,1.28967,103.85007
+1645528,Denpasar,Bali,Indonesia,-8.65,115.21667
+1581130,Hanoi,Hanoi,Vietnam,21.0245,105.84117
+1819729,Hong Kong,,,22.27832,114.17469
+1835848,Seoul,Seoul,South Korea,37.566,126.9784
+1850147,Tokyo,Tokyo,Japan,35.6895,139.69171
+2147714,Sydney,New South Wales,Australia,-33.86785,151.20732
+2193733,Auckland,Auckland,New Zealand,-36.84853,174.76349
+2759794,Amsterdam,North Holland,The Netherlands,52.37403,4.88969
+745044,Istanbul,Istanbul,Republic of Türkiye,41.01384,28.94966
