@@ -4,6 +4,8 @@
 
 Find the best months to visit any city, based on ten years of real daily weather and the kind of trip you want.
 
+**Try it:** <https://best-time-to-visit.onrender.com/> (the free server sleeps when idle, so the first visit can take about a minute)
+
 - **Compare** up to five cities, and see which is best for your dates
 - **Explore** 50 popular destinations, ranked for any month
 - **Tailor** the results to a city, beach or outdoors trip, and to how much you mind rain
