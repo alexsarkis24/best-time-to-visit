@@ -1,0 +1,35 @@
+{# Reusable pieces shared by several pages. #}
+
+{% macro select(name, label, options, selected) %}
+<div class="col-sm-6 col-lg">
+    <label class="form-label" for="{{ name }}">{{ label }}</label>
+    <select class="form-select" id="{{ name }}" name="{{ name }}">
+        {% for value, text in options %}
+        <option value="{{ value }}" {{ 'selected' if value == selected }}>{{ text }}</option>
+        {% endfor %}
+    </select>
+</div>
+{% endmacro %}
+
+{% macro preference_fields(prefs, month, any_month=false) %}
+{% set months = [("", "Any month")] if any_month else [] %}
+{% for name in MONTHS %}{% set _ = months.append((loop.index, name)) %}{% endfor %}
+{% set trips = [] %}
+{% for key, trip in TRIP_TYPES.items() %}{% set _ = trips.append((key, trip.label)) %}{% endfor %}
+{{ select("month", "When", months, month or "") }}
+{{ select("trip", "Kind of trip", trips, prefs.trip) }}
+{{ select("rain", "Rain", RAIN_LABELS.items(), prefs.rain) }}
+{{ select("units", "Temperature", [("f", "Fahrenheit"), ("c", "Celsius")], prefs.units) }}
+{% endmacro %}
+
+{% macro score_badge(score) %}
+<span class="score heat-{{ score|heat_level }}">{{ score|round|int }}</span>
+{% endmacro %}
+
+{% macro legend() %}
+<p class="legend small text-secondary">
+    <span>Less comfortable</span>
+    {% for level in range(7) %}<i class="heat-{{ level }}"></i>{% endfor %}
+    <span>More comfortable</span>
+</p>
+{% endmacro %}

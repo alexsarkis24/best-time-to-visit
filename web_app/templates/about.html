@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block title %}How it works{% endblock %}
+{% block content %}
+<div class="prose">
+    <h1>How it works</h1>
+    <p class="lead">Every day from 2016 to 2025 gets a comfort score from 0 to 100. A month's score is the average of all its days.</p>
+
+    <h2 class="h4">What goes into the score</h2>
+    <ul>
+        <li><strong>Temperature.</strong> A day gets full marks if its high is in the ideal range for your trip. Marks fall steadily outside it.</li>
+        <li><strong>Rain.</strong> A day counts as dry with less than 0.04 inches (1 mm) of rain or snow.</li>
+        <li><strong>Sunshine.</strong> More hours of sun score higher, up to ten hours.</li>
+    </ul>
+
+    <h2 class="h4">Ideal temperatures for each trip</h2>
+    <table class="table w-auto">
+        <thead><tr><th scope="col">Kind of trip</th><th scope="col">Ideal daytime high</th></tr></thead>
+        <tbody>
+        {% for trip in TRIP_TYPES.values() %}
+            <tr><th scope="row">{{ trip.label }}</th>
+                <td>{{ trip.ideal_low_f|temperature }} to {{ trip.ideal_high_f|temperature }}
+                    ({{ trip.ideal_low_f|temperature("c") }} to {{ trip.ideal_high_f|temperature("c") }})</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <p>Rain counts for 15%, 30% or 50% of the score, depending on how much you mind it.</p>
+    <p>A <strong>great day</strong> is one that scores 80 or more.</p>
+
+    <h2 class="h4">What it doesn't tell you</h2>
+    <p>The score doesn't know about prices, crowds, holidays, humidity or storms such as hurricanes.
+        An average can also hide a bad week, so check a forecast before you travel.</p>
+
+    <h2 class="h4">Where the data comes from</h2>
+    <p>The weather history comes from <a href="https://open-meteo.com/">Open-Meteo</a>.
+        Data for {{ place_count }} popular destinations is stored in the app, so those load instantly. Other cities are looked up live.
+        For beach trips, the "Explore by month" page ranks only destinations with beaches.</p>
+</div>
+{% endblock %}

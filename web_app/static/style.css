@@ -1,0 +1,76 @@
+:root {
+    --ink: #14213d;
+    --brand: #1757ac;
+    --brand-dark: #0e3d7e;
+    --sun: #fbb315;
+    --line: #d9e1ec;
+    --wash: #f4f7fb;
+}
+
+body { color: var(--ink); }
+h1, h2 { font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 1.3rem + 2.5vw, 3rem); }
+a { color: var(--brand); }
+abbr[title] { text-decoration: none; cursor: inherit; }
+
+.site-nav { background: var(--brand-dark); }
+.navbar-brand { font-weight: 700; }
+.site-nav .nav-link.active { box-shadow: inset 0 -3px var(--sun); }
+.btn-primary {
+    --bs-btn-bg: var(--brand); --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand-dark); --bs-btn-hover-border-color: var(--brand-dark);
+    --bs-btn-active-bg: var(--brand-dark); --bs-btn-active-border-color: var(--brand-dark);
+}
+
+.intro { max-width: 46rem; margin-bottom: 1.75rem; }
+.prose { max-width: 42rem; }
+.prose h2 { margin-top: 2rem; }
+.panel { background: var(--wash); border: 1px solid var(--line); border-radius: 0.75rem; padding: 1.25rem; }
+dt { font-size: 0.875rem; }
+dd { margin-bottom: 0.75rem; }
+
+/* City picker */
+.picker { position: relative; }
+.chosen { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chosen:not(:empty) { margin-bottom: 0.5rem; }
+.chip {
+    display: inline-flex; align-items: center; gap: 0.25rem; padding-left: 0.75rem;
+    background: var(--brand); color: #fff; border-radius: 99px;
+}
+.chip button { width: 2rem; height: 2rem; border: 0; border-radius: 99px; background: none; color: inherit; font-size: 1.2rem; line-height: 1; }
+.chip button:hover, .chip button:focus-visible { background: var(--brand-dark); }
+.suggestions {
+    position: absolute; z-index: 10; inset: 100% 0 auto; margin: 0.25rem 0 0; padding: 0.25rem; list-style: none;
+    background: #fff; border: 1px solid var(--line); border-radius: 0.5rem; box-shadow: 0 8px 24px rgb(20 33 61 / 0.15);
+}
+.suggestions button { width: 100%; padding: 0.6rem 0.75rem; border: 0; border-radius: 0.35rem; background: none; text-align: left; }
+.suggestions button:hover, .suggestions button:focus { background: var(--wash); outline: 2px solid var(--brand); }
+.suggestions p { margin: 0; padding: 0.6rem 0.75rem; }
+
+/* Comfort scores: one hue from light (low) to dark (high). Text color keeps at least 4.5:1 contrast. */
+.heat-0 { background: #cce3fd; color: var(--ink); }
+.heat-1 { background: #9dc8f7; color: var(--ink); }
+.heat-2 { background: #6aabf1; color: var(--ink); }
+.heat-3 { background: #338ced; color: #08101f; }
+.heat-4 { background: #2370cd; color: #fff; }
+.heat-5 { background: #1757ac; color: #fff; }
+.heat-6 { background: #0e3d7e; color: #fff; }
+
+.score { display: inline-block; min-width: 2.4rem; padding: 0.15rem 0.4rem; border-radius: 0.35rem; text-align: center; font-weight: 600; }
+.legend { display: flex; align-items: center; gap: 2px; }
+.legend i { width: 1.25rem; height: 0.75rem; }
+.legend span:first-child { margin-right: 0.4rem; }
+.legend span:last-child { margin-left: 0.4rem; }
+
+.heatmap { width: 100%; min-width: 44rem; border-collapse: separate; border-spacing: 2px; font-variant-numeric: tabular-nums; }
+.heatmap td, .heatmap thead th:not(:first-child) { text-align: center; }
+.heatmap td { height: 2.75rem; border-radius: 4px; }
+.heatmap td:hover, .heatmap td:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.heatmap th { padding-right: 0.5rem; font-weight: 600; white-space: nowrap; }
+.heatmap tr > th:first-child { position: sticky; left: 0; background: #fff; }
+.heatmap .picked { box-shadow: inset 0 -3px var(--sun); }
+
+.detail { border-top: 1px solid var(--line); }
+.detail:last-of-type { border-bottom: 1px solid var(--line); }
+.detail summary { padding: 0.8rem 0; font-weight: 600; cursor: pointer; }
+.detail table, .ranking { font-variant-numeric: tabular-nums; }
